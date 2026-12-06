@@ -1,0 +1,208 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#dark-mode-toggle {
+    padding: 8px 14px;
+    border: 1px solid #1d428a;
+    background: #1d428a;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#search {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 200px;
+    margin-right: 10px;
+}
+
+#team-filter {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+}
+
+.table-filters {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    align-items: start;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    cursor: pointer;
+    background: #e9ecf2;
+    user-select: none;
+}
+
+th.asc::after {
+    content: " \25B2";
+    font-size: 11px;
+}
+
+th.desc::after {
+    content: " \25BC";
+    font-size: 11px;
+}
+
+tbody tr.active {
+    background: #fff3d6;
+}
+
+td.empty {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+/* stats panel */
+#player-details {
+    position: sticky;
+    top: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 16px;
+}
+
+#player-details h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#player-details .team {
+    margin: 4px 0 16px;
+    color: #777;
+    font-size: 14px;
+}
+
+.stat {
+    display: grid;
+    grid-template-columns: 75px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.stat-label {
+    text-transform: capitalize;
+}
+
+.stat-value {
+    text-align: right;
+    font-weight: bold;
+}
+
+.bar-track {
+    background: #eee;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: #1d428a;
+    transition: width 0.3s;
+}
+
+.bar.turnovers {
+    background: #c8102e;
+}
+
+footer {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #888;
+}
+
+/* dark mode */
+.dark-mode {
+    background-color: #333;
+    color: #f4f4f4;
+}
+
+.dark-mode table,
+.dark-mode #player-details {
+    background: #3d3d3d;
+    border-color: #555;
+}
+
+.dark-mode th {
+    background: #4a4a4a;
+}
+
+.dark-mode th,
+.dark-mode td {
+    border-color: #555;
+}
+
+.dark-mode tbody tr.active {
+    background: #57503d;
+}
+
+.dark-mode .bar-track {
+    background: #555;
+}
+
+.dark-mode .bar {
+    background: #7aa7ff;
+}
+
+.dark-mode .bar.turnovers {
+    background: #ff7a8a;
+}
+
+@media (max-width: 800px) {
+    .container {
+        width: auto;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    #player-details {
+        position: static;
+    }
+}
